@@ -54,8 +54,8 @@ Hand-written AArch64 NEON SIMD dot product benchmarked against `-O3` vectorizing
 
 ## 🏆 Competitive Programming
 
-- **Codeforces:** Expert · Peak Rating 1675 · [adarak](https://codeforces.com/profile/adarak)
-- **LeetCode:** Knight · Rating 1953 (Top 3.4%) · 512+ Solved (127 Hard) · [RustamSheoran](https://leetcode.com/u/RustamSheoran/)
+- **Codeforces:** Candidate Master  · Peak Rating 1955 · [adarak](https://codeforces.com/profile/adarak)
+- **LeetCode:** Guardian · Peak Rating 2605 (Top 0.1%) · [RustamSheoran](https://leetcode.com/u/RustamSheoran/)
 
 ---
 

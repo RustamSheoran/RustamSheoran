@@ -46,7 +46,7 @@ Hand-written AArch64 NEON signed 32-bit dot product in raw ELF assembly (`.s`, n
 📖 [**Technical Blog (Medium)**](https://medium.com/@rustam98137/assembly-isnt-hard-the-concepts-behind-it-are-773e28604187)
 
 - **Hand-Optimized Assembly:** 32-element unrolled loop with **eight independent 64-bit accumulators** (`smlal`/`smlal2` widening multiply-accumulate), a 4-element cleanup loop, and a scalar tail (`smaddl`) with **no stack frame or spills**.
-- **Benchmarks:** **1.46–1.81× faster** than `-O3` C++ on Apple M4 (**median 1.70×**) and **parity on M1 Pro** across 1,000,003-element arrays, with correctness verified before timing.
+- **Benchmarks:** **1.46–1.81× faster** than `-O3` C++ on Apple M4 (**median 1.70×**) across 1,000,003-element arrays, with correctness verified before timing.
 - **Cross-Platform Verification:** Cross-compiled with the AArch64 GNU toolchain and validated under **QEMU user mode** with **scripted remote GDB** vector-register inspection.
 
 **Stack:** `AArch64 Assembly` · `ARM NEON SIMD` · `C++20` · `QEMU` · `GDB` · `GNU Cross-Toolchain`

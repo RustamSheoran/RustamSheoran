@@ -18,7 +18,7 @@ I build low-level systems from the ground up, focusing on systems programming, L
 
 ## 🚀 Projects
 
-### [hugepage-arena-allocator — C++20 HugeTLB Memory Allocator](https://github.com/RustamSheoran/hugepage-arena-allocator)
+### [hugepage-arena-allocator: C++20 HugeTLB Memory Allocator](https://github.com/RustamSheoran/hugepage-arena-allocator)
 Deterministic C++20 memory allocator library for Linux x86-64 backed by explicit 2 MiB HugeTLB pages (`MAP_HUGETLB`), built for predictable latency and zero steady-state syscalls.
 
 - **HugeTLB & TLB Impact:** Cut 4 MiB pointer-chase latency **2.14×** (`45.7 → 21.4 ns/hop`) with **42.8× fewer dTLB misses**, measured via `perf stat` on Linux, by backing a move-only RAII `mmap` arena with 2 MiB HugeTLB pages instead of 4 KiB pages.
@@ -29,19 +29,19 @@ Deterministic C++20 memory allocator library for Linux x86-64 backed by explicit
 
 ---
 
-### [RESP-CPP — Redis-Compatible KV Server](https://github.com/RustamSheoran/RESP-CPP)
+### [RESP-CPP: Redis-Compatible KV Server](https://github.com/RustamSheoran/RESP-CPP)
 Single-threaded, non-blocking Redis-compatible key-value server (`PING`/`SET`/`GET`/`DEL`) written in C++17 using Linux `epoll` and POSIX sockets.
 📖 [**Architecture Blog (Medium)**](https://medium.com/@rustam98137/i-was-bored-and-had-free-time-so-i-built-redis-from-scratch-957a17b697c5)
 
 - **Event Reactor & Zero-Copy Parsing:** Uses `epoll` (`epoll_create1`, `epoll_ctl`, `epoll_wait`) with a dual-mode RESP/inline parser, zero-copy `std::string_view` argument extraction, and dynamic `EPOLLOUT` write backpressure.
-- **Valkey Benchmarks:** Sustained **~113K req/s** over 500s runs against Valkey 9.1.2 under CPU pinning (`taskset`, Intel i5-4430) — within **2.7%** of Valkey, matching median latency (**p50: 0.223 ms vs. 0.215 ms**).
+- **Valkey Benchmarks:** Sustained **~113K req/s** over 500s runs against Valkey 9.1.2 under CPU pinning (`taskset`, Intel i5-4430), within **2.7%** of Valkey, matching median latency (**p50: 0.223 ms vs. 0.215 ms**).
 - **Hardening:** Resolved `EMFILE` connection spin via a reserve FD, shielded against `SIGPIPE`, disabled Nagle's algorithm (`TCP_NODELAY`) to avoid delayed-ACK stalls, enforced bounded frames and **10 MB** buffer caps, and added idle connection sweeps; **100% clean** under ASan/UBSan.
 
 **Stack:** `C++17` · `Linux epoll` · `POSIX Sockets` · `TCP` · `RESP Protocol` · `ASan/UBSan`
 
 ---
 
-### [simd — AArch64 NEON Dot Product](https://github.com/RustamSheoran/simd)
+### [simd: AArch64 NEON Dot Product](https://github.com/RustamSheoran/simd)
 Hand-written AArch64 NEON signed 32-bit dot product in raw ELF assembly (`.s`, no intrinsics), benchmarked against `-O3` C++.
 📖 [**Technical Blog (Medium)**](https://medium.com/@rustam98137/assembly-isnt-hard-the-concepts-behind-it-are-773e28604187)
 
@@ -66,8 +66,8 @@ Hand-written AArch64 NEON signed 32-bit dot product in raw ELF assembly (`.s`, n
 
 ## ✍️ Writing
 
-- [**I Was Bored and Had Free Time, So I Built Redis From Scratch**](https://medium.com/@rustam98137/i-was-bored-and-had-free-time-so-i-built-redis-from-scratch-957a17b697c5) — File descriptors, POSIX sockets, TCP/UDP, `epoll`, non-blocking I/O, RESP parsing, backpressure, and C10K.
-- [**Assembly Isn't Hard. The Concepts Behind It Are.**](https://medium.com/@rustam98137/assembly-isnt-hard-the-concepts-behind-it-are-773e28604187) — CPU caches, cache lines, DRAM banks/channels, pipelining, ILP, out-of-order execution, and branch prediction.
+- [**I Was Bored and Had Free Time, So I Built Redis From Scratch**](https://medium.com/@rustam98137/i-was-bored-and-had-free-time-so-i-built-redis-from-scratch-957a17b697c5): File descriptors, POSIX sockets, TCP/UDP, `epoll`, non-blocking I/O, RESP parsing, backpressure, and C10K.
+- [**Assembly Isn't Hard. The Concepts Behind It Are.**](https://medium.com/@rustam98137/assembly-isnt-hard-the-concepts-behind-it-are-773e28604187): CPU caches, cache lines, DRAM banks/channels, pipelining, ILP, out-of-order execution, and branch prediction.
 
 ---
 
@@ -76,5 +76,5 @@ Hand-written AArch64 NEON signed 32-bit dot product in raw ELF assembly (`.s`, n
 - **Portfolio:** [portfolio.rustamsheoran.in](https://portfolio.rustamsheoran.in/)
 - **Email:** [rustam98137@gmail.com](mailto:rustam98137@gmail.com)
 - **LinkedIn:** [linkedin.com/in/rustamsheoran](https://www.linkedin.com/in/rustamsheoran/)
-- **Codeforces:** https://codeforces.com/profile/adarak
+- **Codeforces:** [adarak](https://codeforces.com/profile/adarak)
 - **LeetCode:** [leetcode.com/u/RustamSheoran](https://leetcode.com/u/RustamSheoran/)

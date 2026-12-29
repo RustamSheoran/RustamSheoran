@@ -1,76 +1,80 @@
 # Hi, I'm Rustam Sheoran 👋
 
-**Systems Engineer · C/C++ · Rust · Linux · Competitive Programmer**
+**C/C++ · Linux · Performance Engineering · Competitive Programmer**
 
-I build systems from the ground up, with a focus on systems programming, Linux internals, computer architecture, and performance engineering.
+[Portfolio](https://portfolio.rustamsheoran.in/) · [Email](mailto:rustam98137@gmail.com) · [LinkedIn](https://www.linkedin.com/in/rustamsheoran/) · [Codeforces](https://codeforces.com/profile/adarak) · [LeetCode](https://leetcode.com/u/RustamSheoran/)
 
----
-
-## 🚀 Systems Projects
-
-### [Helios](https://github.com/RustamSheoran/Helios)
-Systems monorepo in low-level Rust implementing Linux container isolation, an interactive Unix shell, and a custom global heap allocator.
-
-- **Container Isolation Engine:** Implements UTS, Mount, IPC, PID, and Network namespace unsharing, recursive private mount propagation, `pivot_root` virtual filesystem jails, cgroups v2 resource accounting, and raw Seccomp BPF system call filters.
-- **Process Supervision & Job Control:** Synchronizes child execution across namespace switches using synchronizing `O_CLOEXEC` pipes, coupled with an interactive shell managing AST execution pipelines, I/O redirection, and process groups (`setpgid`, `tcsetpgrp`).
-- **Custom Global Allocator:** Custom `GlobalAlloc` managing page-backed memory via intrusive doubly-linked Best-Fit free lists with physical coalescing and fixed-slot Slab caches over `mmap`/`munmap`.
-
-**Stack:** `Rust` · `Linux Namespaces` · `cgroups v2` · `Seccomp BPF` · `Virtual Memory`
+I build low-level systems from the ground up, focusing on systems programming, Linux internals, computer architecture, and performance engineering.
 
 ---
 
-### [RESP-CPP](https://github.com/RustamSheoran/RESP-CPP)
-High-performance, single-threaded, event-driven Redis-compatible key-value store written in C++17.
+## 🏆 Competitive Programming & Achievements
 
-- **Event Reactor Core:** Leverages Linux `epoll` (`epoll_create1`, `epoll_ctl`, `epoll_wait`) to service thousands of concurrent client connections on a single thread.
-- **Zero-Copy Command Parser:** Tokenizes strict Redis Serialization Protocol (RESP) streams using `std::string_view` slices directly from client buffers without intermediate heap allocations.
-- **Network Tuning & Backpressure:** Uses `TCP_NODELAY` to disable Nagle's algorithm, non-blocking sockets (`O_NONBLOCK`), `SIGPIPE` shielding, and dynamic `EPOLLOUT` buffer drain management.
-  
-**Stack:** `C++17` · `Linux epoll` · `POSIX Sockets` · `RESP Protocol`
+- **LeetCode:** Guardian · All-Time High **2,605** (Top **0.1%** globally) · Best Finish **Rank 1** (Weekly Contest) · [RustamSheoran](https://leetcode.com/u/RustamSheoran/)
+- **Codeforces:** Candidate Master · Peak **1,955** (Top **2%** of active users) · Best Finish **Rank 65** (Div. 2) · [adarak](https://codeforces.com/profile/adarak)
+- **Problem Solving:** **1,400+** problems solved across Codeforces (700+), LeetCode (600+), and other online judges
 
 ---
 
-### [DWDP](https://github.com/RustamSheoran/DWDP-Triton-MoE-Inference-Engine)
-Distributed Weight Data Parallelism Mixture-of-Experts (MoE) high-throughput inference engine.
+## 🚀 Projects
 
-- **Fused Triton Grouped-GEMM:** Single-launch MoE kernel fusing token gather, SwiGLU activation, and down-projection in `@triton.jit`, cutting CUDA kernel launches from 24+ down to 1 per layer.
-- **Native FP8 Precision & Micro-Scaling:** Full FP8 (E4M3 / E5M2) execution with fine-grained per-expert micro-scaling factors and FP32 Tensor Core accumulation.
-- **Runtime Graph & Memory Manager:** Static CUDA Graph replay engine eliminating CPU call overhead, paired with PagedAttention block-wise KV-cache allocation to eliminate VRAM fragmentation.
+### [hugepage-arena-allocator — C++20 HugeTLB Memory Allocator](https://github.com/RustamSheoran/hugepage-arena-allocator)
+Deterministic C++20 memory allocator library for Linux x86-64 backed by explicit 2 MiB HugeTLB pages (`MAP_HUGETLB`), built for predictable latency and zero steady-state syscalls.
 
-**Stack:** `Triton` · `CUDA` · `Python` · `C++20` · `FP8` · `PagedAttention`
+- **HugeTLB & TLB Impact:** Cut 4 MiB pointer-chase latency **2.14×** (`45.7 → 21.4 ns/hop`) with **42.8× fewer dTLB misses**, measured via `perf stat` on Linux, by backing a move-only RAII `mmap` arena with 2 MiB HugeTLB pages instead of 4 KiB pages.
+- **Bump Allocator:** `O(1)` `MonotonicArena` at **1.6 median cycles/op** vs. 8.5 for `std::pmr::monotonic_buffer_resource` (1,000-op batch averages, Intel i5-4430).
+- **Fixed-Block Pool & Verification:** Intrusive `uint32_t`-index pool costing **6.6 median cycles/op** (pointer API) vs. 22.7 for `malloc/free`, with `-fno-exceptions`-safe error handling and **29 tests passing** under ASan/UBSan.
 
----
-
-### [simd](https://github.com/RustamSheoran/simd)
-Hand-written AArch64 NEON SIMD dot product benchmarked against `-O3` vectorizing compilers.
-
-- **Hand-Optimized Assembly:** Written directly in AArch64 ELF assembly (`neon_dot.s`) to strictly control register allocation, widening loads, and accumulator dependency chains.
-- **Loop Unrolling & Widening:** Unrolls main loop across 32 elements using 8 independent two-lane 64-bit accumulators (`smlal`/`smlal2`) to maximize hardware pipeline throughput.
-- **Tail Path & Verification:** Reduces vector accumulators into scalar results with `smaddl` tail handling on 1,000,003 elements, verified under QEMU user mode with remote GDB register inspection.
-
-**Stack:** `AArch64 Assembly` · `ARM NEON` · `C++` · `QEMU` · `GDB`
+**Stack:** `C++20` · `Linux HugeTLB (mmap)` · `perf stat` · `RDTSCP` · `ASan/UBSan` · `CMake`
 
 ---
 
-## 🏆 Competitive Programming
+### [RESP-CPP — Redis-Compatible KV Server](https://github.com/RustamSheoran/RESP-CPP)
+Single-threaded, non-blocking Redis-compatible key-value server (`PING`/`SET`/`GET`/`DEL`) written in C++17 using Linux `epoll` and POSIX sockets.
+📖 [**Architecture Blog (Medium)**](https://medium.com/@rustam98137/i-was-bored-and-had-free-time-so-i-built-redis-from-scratch-957a17b697c5)
 
-- **Codeforces:** Candidate Master  · Peak Rating 1955 · [adarak](https://codeforces.com/profile/adarak)
-- **LeetCode:** Guardian · Peak Rating 2605 (Top 0.1%) · [RustamSheoran](https://leetcode.com/u/RustamSheoran/)
+- **Event Reactor & Zero-Copy Parsing:** Uses `epoll` (`epoll_create1`, `epoll_ctl`, `epoll_wait`) with a dual-mode RESP/inline parser, zero-copy `std::string_view` argument extraction, and dynamic `EPOLLOUT` write backpressure.
+- **Valkey Benchmarks:** Sustained **~113K req/s** over 500s runs against Valkey 9.1.2 under CPU pinning (`taskset`, Intel i5-4430) — within **2.7%** of Valkey, matching median latency (**p50: 0.223 ms vs. 0.215 ms**).
+- **Hardening:** Resolved `EMFILE` connection spin via a reserve FD, shielded against `SIGPIPE`, disabled Nagle's algorithm (`TCP_NODELAY`) to avoid delayed-ACK stalls, enforced bounded frames and **10 MB** buffer caps, and added idle connection sweeps; **100% clean** under ASan/UBSan.
+
+**Stack:** `C++17` · `Linux epoll` · `POSIX Sockets` · `TCP` · `RESP Protocol` · `ASan/UBSan`
 
 ---
 
-## 🧰 Technical Arsenal
+### [simd — AArch64 NEON Dot Product](https://github.com/RustamSheoran/simd)
+Hand-written AArch64 NEON signed 32-bit dot product in raw ELF assembly (`.s`, no intrinsics), benchmarked against `-O3` C++.
+📖 [**Technical Blog (Medium)**](https://medium.com/@rustam98137/assembly-isnt-hard-the-concepts-behind-it-are-773e28604187)
 
-- **Systems & Kernels:** `Linux (Namespaces, cgroups v2, Seccomp, epoll)` · `POSIX` · `x86_64 / AArch64 Assembly`
-- **Languages & Toolchains:** `C` · `C++17/20` · `Rust` · `Python` · `Make`
-- **Performance & Acceleration:** `CUDA` · `OpenAI Triton` · `ARM NEON` · `SIMD` · `FP8` · `CUDA Graphs` · `PagedAttention`
-- **Debugging & Runtime:** `GDB` · `QEMU` · `AddressSanitizer (ASan/UBSan)` · `Docker`
+- **Hand-Optimized Assembly:** 32-element unrolled loop with **eight independent 64-bit accumulators** (`smlal`/`smlal2` widening multiply-accumulate), a 4-element cleanup loop, and a scalar tail (`smaddl`) with **no stack frame or spills**.
+- **Benchmarks:** **1.46–1.81× faster** than `-O3` C++ on Apple M4 (**median 1.70×**) and **parity on M1 Pro** across 1,000,003-element arrays, with correctness verified before timing.
+- **Cross-Platform Verification:** Cross-compiled with the AArch64 GNU toolchain and validated under **QEMU user mode** with **scripted remote GDB** vector-register inspection.
+
+**Stack:** `AArch64 Assembly` · `ARM NEON SIMD` · `C++20` · `QEMU` · `GDB` · `GNU Cross-Toolchain`
+
+---
+
+## 🧰 Technical Skills
+
+- **Languages:** `C++ (C++17, C++20)` · `C` · `Python` · `SQL` · `AArch64 (ARM64) & x86 Assembly` *(Familiar: Rust, Lua, TypeScript)*
+- **Systems:** `Linux` · `Virtual Memory` · `Memory Allocators` · `mmap` · `HugeTLB` · `POSIX Sockets` · `TCP/IP` · `epoll` · `Non-Blocking I/O`
+- **Architecture:** `ARM NEON` · `SIMD` · `Computer Architecture` · `Performance Profiling` · `Benchmarking`
+- **Tools & Sanitizers:** `Git` · `CMake` · `GNU Toolchain` · `perf` · `RDTSCP` · `QEMU` · `GDB` · `Valkey Benchmark` · `ASan` · `UBSan`
+- **CS & Math:** `Data Structures & Algorithms` · `Discrete Mathematics` · `Probability Theory & Random Processes` · `Number Theory & Algebra`
+- **Familiar:** `High-Performance Computing (HPC)` · `Machine Learning (Linear Regression)` · `Deep Learning` · `Reinforcement Learning` · `RLVR` · `RLAIF` · `DPO`
+
+---
+
+## ✍️ Writing
+
+- [**I Was Bored and Had Free Time, So I Built Redis From Scratch**](https://medium.com/@rustam98137/i-was-bored-and-had-free-time-so-i-built-redis-from-scratch-957a17b697c5) — File descriptors, POSIX sockets, TCP/UDP, `epoll`, non-blocking I/O, RESP parsing, backpressure, and C10K.
+- [**Assembly Isn't Hard. The Concepts Behind It Are.**](https://medium.com/@rustam98137/assembly-isnt-hard-the-concepts-behind-it-are-773e28604187) — CPU caches, cache lines, DRAM banks/channels, pipelining, ILP, out-of-order execution, and branch prediction.
 
 ---
 
 ## 📫 Contact
 
+- **Portfolio:** [portfolio.rustamsheoran.in](https://portfolio.rustamsheoran.in/)
 - **Email:** [rustam98137@gmail.com](mailto:rustam98137@gmail.com)
-- **LinkedIn:** [linkedin.com/in/rustamsheoran](https://linkedin.com/in/rustamsheoran)
-- **Codeforces:** [codeforces.com/profile/adarak](https://codeforces.com/profile/adarak)
+- **LinkedIn:** [linkedin.com/in/rustamsheoran](https://www.linkedin.com/in/rustamsheoran/)
+- **Codeforces:** https://codeforces.com/profile/adarak
 - **LeetCode:** [leetcode.com/u/RustamSheoran](https://leetcode.com/u/RustamSheoran/)

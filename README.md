@@ -11,7 +11,7 @@ I build low-level systems from the ground up, focusing on systems programming, L
 ## 🏆 Competitive Programming & Achievements
 
 - **LeetCode:** Guardian · All-Time High **2,605** (Top **0.1%** globally) · Best Finish **Rank 1** (Weekly Contest) · [RustamSheoran](https://leetcode.com/u/RustamSheoran/)
-- **Codeforces:** Candidate Master · Peak **1,955** (Top **2%** of active users) · Best Finish **Rank 65** (Div. 2) · [adarak](https://codeforces.com/profile/adarak)
+- **Codeforces:** Candidate Master · Peak **2,050** (Top **2%** of active users) · Best Finish **Rank 65** (Div. 2) · [adarak](https://codeforces.com/profile/adarak)
 - **Problem Solving:** **1,400+** problems solved across Codeforces (700+), LeetCode (600+), and other online judges
 
 ---
